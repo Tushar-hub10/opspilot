@@ -1,8 +1,10 @@
 {
   "name": "OpsPilot",
 
-  // Base image: Debian Linux with Python 3.12 already installed
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+    // Build from our own Dockerfile (Python 3.12 image minus the broken Yarn repo)
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
 
   // Ask Codespaces for at least a 4-core / 16 GB machine (needed for kind + monitoring)
   "hostRequirements": {
