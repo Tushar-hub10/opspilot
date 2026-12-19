@@ -1,0 +1,49 @@
+{
+  "name": "OpsPilot",
+
+  // Base image: Debian Linux with Python 3.12 already installed
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+
+  // Ask Codespaces for at least a 4-core / 16 GB machine (needed for kind + monitoring)
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+
+  // Features = ready-made install scripts for common tools
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "minikube": "none"
+    },
+    "ghcr.io/devcontainers-extra/features/kind:1": {},
+    "ghcr.io/devcontainers/features/terraform:1": {},
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // Ports your apps and dashboards will use later; Codespaces forwards them to your browser
+  "forwardPorts": [8000, 8001, 3000, 9090],
+  "portsAttributes": {
+    "8000": { "label": "app" },
+    "8001": { "label": "copilot" },
+    "3000": { "label": "grafana" },
+    "9090": { "label": "prometheus" }
+  },
+
+  // VS Code extensions installed inside the codespace
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-azuretools.vscode-docker",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "hashicorp.terraform",
+        "redhat.vscode-yaml"
+      ]
+    }
+  },
+
+  // Runs once after the machine is built: print versions so you can see everything installed
+  "postCreateCommand": "docker --version && kind version && kubectl version --client && helm version --short && terraform version && az version -o tsv && gh --version"
+}
